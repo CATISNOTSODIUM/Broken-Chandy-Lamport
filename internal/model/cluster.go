@@ -11,15 +11,17 @@ channels for communication.
 It is guaranteed that node ID ranges from [0, NumNodes - 1]
 */
 type Cluster struct {
-	Nodes    []Node
+	Nodes    []*Node
 	NumNodes uint
 	Context  context.Context
 }
 
+var initialBalance float64 = 10000.00
+
 func CreateCluster(numNodes uint, ctx context.Context) Cluster {
-	nodes := make([]Node, numNodes)
+	nodes := make([]*Node, numNodes)
 	for i := 0; i < int(numNodes); i++ {
-		nodes[i] = CreateNode(i, int(numNodes))
+		nodes[i] = CreateNode(i, int(numNodes), initialBalance)
 		go nodes[i].Run(ctx)
 	}
 	for i := 0; i < int(numNodes); i++ {

@@ -11,10 +11,11 @@ const (
 
 // Transaction represents communication messages between nodes.
 type Transaction struct {
-	Type       TransactionType
-	Amount     float64
-	SenderID   int
-	ReceiverID int
+	Type          TransactionType
+	Amount        float64
+	SenderID      int
+	ReceiverID    int
+	TransactionID string // optional, can be used for identifying transaction
 }
 
 func (t Transaction) String() string {
